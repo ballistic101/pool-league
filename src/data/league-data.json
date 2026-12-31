@@ -1,0 +1,450 @@
+{
+  "season": "2026 Winter Thursday",
+  "source": "league_stats.html",
+  "teams": [
+    {
+      "id": 2253,
+      "name": "50 Killers",
+      "players": [
+        {
+          "id": 2075,
+          "name": "Pete Ferch",
+          "runningAverage": 6.4,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.8
+        },
+        {
+          "id": 2008,
+          "name": "Heidi Gustavson",
+          "runningAverage": 4.9,
+          "wins": 0,
+          "losses": 5,
+          "average": 5.6
+        },
+        {
+          "id": 2303,
+          "name": "Dave Hammer",
+          "runningAverage": 6.6,
+          "wins": 3,
+          "losses": 2,
+          "average": 8
+        },
+        {
+          "id": 3701,
+          "name": "Tim Kersting",
+          "runningAverage": 6.8,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.6
+        },
+        {
+          "id": 3577,
+          "name": "Darrell Trowbridge",
+          "runningAverage": 6.7,
+          "wins": 2,
+          "losses": 3,
+          "average": 8
+        }
+      ]
+    },
+    {
+      "id": 2250,
+      "name": "Chalk Dirty To Me",
+      "players": [
+        {
+          "id": 5972,
+          "name": "Rodney Blaisdell",
+          "runningAverage": 5.5,
+          "wins": 1,
+          "losses": 4,
+          "average": 6.2
+        },
+        {
+          "id": 5989,
+          "name": "Griffin Comerford",
+          "runningAverage": 5.7,
+          "wins": 2,
+          "losses": 3,
+          "average": 7
+        },
+        {
+          "id": 2015,
+          "name": "Jeff Meixner",
+          "runningAverage": 8.4,
+          "wins": 4,
+          "losses": 1,
+          "average": 9.4
+        },
+        {
+          "id": 4171,
+          "name": "Bill (BGB) Steffen",
+          "runningAverage": 7.9,
+          "wins": 4,
+          "losses": 1,
+          "average": 8.8
+        },
+        {
+          "id": 5895,
+          "name": "Ray Wyland",
+          "runningAverage": 7.1,
+          "wins": 5,
+          "losses": 0,
+          "average": 10
+        }
+      ]
+    },
+    {
+      "id": 2244,
+      "name": "Dead Stroke",
+      "players": [
+        {
+          "id": 1950,
+          "name": "Alan Frank",
+          "runningAverage": 8.2,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.4
+        },
+        {
+          "id": 5727,
+          "name": "Shawn Hansen",
+          "runningAverage": 7.9,
+          "wins": 1,
+          "losses": 4,
+          "average": 4.8
+        },
+        {
+          "id": 2061,
+          "name": "Mike Higgins",
+          "runningAverage": 8.1,
+          "wins": 3,
+          "losses": 2,
+          "average": 7.8
+        },
+        {
+          "id": 5033,
+          "name": "Rich Mikes",
+          "runningAverage": 8.4,
+          "wins": 5,
+          "losses": 0,
+          "average": 10
+        },
+        {
+          "id": 3575,
+          "name": "Joe Violette",
+          "runningAverage": 8.8,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.8
+        }
+      ]
+    },
+    {
+      "id": 2247,
+      "name": "Easy Outs",
+      "players": [
+        {
+          "id": 2084,
+          "name": "Rick Randall",
+          "runningAverage": 7.4,
+          "wins": 0,
+          "losses": 5,
+          "average": 4
+        },
+        {
+          "id": 1994,
+          "name": "Dick Selbitschka",
+          "runningAverage": 7.7,
+          "wins": 1,
+          "losses": 4,
+          "average": 4.6
+        },
+        {
+          "id": 1979,
+          "name": "Dan Temple",
+          "runningAverage": 8.1,
+          "wins": 1,
+          "losses": 4,
+          "average": 6.6
+        },
+        {
+          "id": 5731,
+          "name": "Sam Wollin",
+          "runningAverage": 7.3,
+          "wins": 1,
+          "losses": 4,
+          "average": 5.8
+        }
+      ]
+    },
+    {
+      "id": 2246,
+      "name": "Jump Dis",
+      "players": [
+        {
+          "id": 2043,
+          "name": "Lars Gerfast",
+          "runningAverage": 8.6,
+          "wins": 4,
+          "losses": 1,
+          "average": 9.4
+        },
+        {
+          "id": 2024,
+          "name": "Joe Klaers",
+          "runningAverage": 8,
+          "wins": 5,
+          "losses": 0,
+          "average": 10
+        },
+        {
+          "id": 1969,
+          "name": "Brett Miller",
+          "runningAverage": 7.8,
+          "wins": 5,
+          "losses": 0,
+          "average": 10
+        },
+        {
+          "id": 1997,
+          "name": "Doug More",
+          "runningAverage": 8.3,
+          "wins": 4,
+          "losses": 1,
+          "average": 8.8
+        },
+        {
+          "id": 1989,
+          "name": "Dave Strickland",
+          "runningAverage": 7.7,
+          "wins": 4,
+          "losses": 1,
+          "average": 8.6
+        }
+      ]
+    },
+    {
+      "id": 2248,
+      "name": "Just 4 Kicks",
+      "players": [
+        {
+          "id": 2373,
+          "name": "Dave Anderson",
+          "runningAverage": 8,
+          "wins": 4,
+          "losses": 1,
+          "average": 9.2
+        },
+        {
+          "id": 2343,
+          "name": "Mike Boyko",
+          "runningAverage": 7.7,
+          "wins": 4,
+          "losses": 1,
+          "average": 8.8
+        },
+        {
+          "id": 2335,
+          "name": "Mark Merritt",
+          "runningAverage": 7.9,
+          "wins": 3,
+          "losses": 2,
+          "average": 8.6
+        },
+        {
+          "id": 1988,
+          "name": "Dave Miller",
+          "runningAverage": 8.1,
+          "wins": 3,
+          "losses": 2,
+          "average": 8.8
+        },
+        {
+          "id": 6141,
+          "name": "Dan Seefeldt",
+          "runningAverage": 5.7,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.2
+        }
+      ]
+    },
+    {
+      "id": 2245,
+      "name": "Phuk Dat Guy",
+      "players": [
+        {
+          "id": 2109,
+          "name": "Tom Freedy",
+          "runningAverage": 7.4,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.8
+        },
+        {
+          "id": 1970,
+          "name": "Carl Moore",
+          "runningAverage": 8.7,
+          "wins": 3,
+          "losses": 2,
+          "average": 7
+        },
+        {
+          "id": 6057,
+          "name": "Curt Stackston",
+          "runningAverage": 6.2,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.2
+        },
+        {
+          "id": 5583,
+          "name": "Jeff Stephens",
+          "runningAverage": 7.6,
+          "wins": 3,
+          "losses": 2,
+          "average": 7.2
+        },
+        {
+          "id": 4064,
+          "name": "Jason Trask",
+          "runningAverage": 7.5,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.6
+        }
+      ]
+    },
+    {
+      "id": 2249,
+      "name": "Q Sharks",
+      "players": [
+        {
+          "id": 6099,
+          "name": "Shane Arvis",
+          "runningAverage": 8.1,
+          "wins": 3,
+          "losses": 2,
+          "average": 8.6
+        },
+        {
+          "id": 6137,
+          "name": "Robert Braun",
+          "runningAverage": 6.4,
+          "wins": 1,
+          "losses": 4,
+          "average": 5.2
+        },
+        {
+          "id": 6096,
+          "name": "Brant Ostland",
+          "runningAverage": 7.1,
+          "wins": 1,
+          "losses": 4,
+          "average": 5.8
+        },
+        {
+          "id": 6105,
+          "name": "Gabe Valdez",
+          "runningAverage": 6.8,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.2
+        },
+        {
+          "id": 6098,
+          "name": "Burton Wilson",
+          "runningAverage": 6.6,
+          "wins": 2,
+          "losses": 3,
+          "average": 7.2
+        }
+      ]
+    },
+    {
+      "id": 2251,
+      "name": "Rough 8",
+      "players": [
+        {
+          "id": 6132,
+          "name": "David Beatty",
+          "runningAverage": 6.6,
+          "wins": 1,
+          "losses": 4,
+          "average": 5
+        },
+        {
+          "id": 5610,
+          "name": "Todd Gillen",
+          "runningAverage": 7.3,
+          "wins": 5,
+          "losses": 0,
+          "average": 10
+        },
+        {
+          "id": 6037,
+          "name": "Chad Normandin",
+          "runningAverage": 7.3,
+          "wins": 4,
+          "losses": 1,
+          "average": 9.4
+        },
+        {
+          "id": 6038,
+          "name": "Dan Normandin",
+          "runningAverage": 6,
+          "wins": 3,
+          "losses": 2,
+          "average": 7.2
+        },
+        {
+          "id": 2306,
+          "name": "Del Schubert",
+          "runningAverage": 7.5,
+          "wins": 3,
+          "losses": 2,
+          "average": 8.2
+        }
+      ]
+    },
+    {
+      "id": 2252,
+      "name": "Waiting on Terry",
+      "players": [
+        {
+          "id": 5585,
+          "name": "BJ Beaulie",
+          "runningAverage": 6.4,
+          "wins": 1,
+          "losses": 4,
+          "average": 5.2
+        },
+        {
+          "id": 5981,
+          "name": "Josh Read",
+          "runningAverage": 6.6,
+          "wins": 2,
+          "losses": 3,
+          "average": 5.4
+        },
+        {
+          "id": 6100,
+          "name": "Paul Schulz",
+          "runningAverage": 6.3,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.6
+        },
+        {
+          "id": 4124,
+          "name": "Kirk Sumner",
+          "runningAverage": 7.1,
+          "wins": 2,
+          "losses": 3,
+          "average": 6.4
+        }
+      ]
+    }
+  ]
+}

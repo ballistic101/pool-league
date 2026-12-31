@@ -1,0 +1,10 @@
+.footer {
+  color: #62706d;
+  font-size: 0.8rem;
+  padding: 2rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.footer span {
+  display: inline;
+}
