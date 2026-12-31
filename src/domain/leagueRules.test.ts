@@ -57,9 +57,10 @@ describe('league schedule and scoring rules', () => {
     expect(isGameWin(7)).toBe(false);
   });
 
-  it('rounds average differences half up and assigns the handicap as documented', () => {
-    expect(handicapForTotals(42.5, 40)).toEqual({ home: 3, away: 0 });
-    expect(handicapForTotals(40, 42.5)).toEqual({ home: 0, away: 3 });
+  it('rounds average differences half up and awards the handicap to the lower-average team', () => {
+    expect(handicapForTotals(42.5, 40)).toEqual({ home: 0, away: 3 });
+    expect(handicapForTotals(40, 42.5)).toEqual({ home: 3, away: 0 });
+    expect(handicapForTotals(31.4, 37.4)).toEqual({ home: 6, away: 0 });
     expect(handicapForTotals(40, 40)).toEqual({ home: 0, away: 0 });
   });
 

@@ -124,7 +124,7 @@ describe('league-night route integration', () => {
     expect(Array.from(
       runningTotals.querySelectorAll('.running-total-detail'),
       (element) => element.getAttribute('title'),
-    )).toEqual(['Running total: 3', 'Running total: 10']);
+    )).toEqual(['Running total: 0', 'Running total: 13']);
     expect(within(runningTotals).getByText('Home · Jump Dis')).toBeInTheDocument();
     expect(within(runningTotals).getByText('Away · Just 4 Kicks')).toBeInTheDocument();
     const advanceAfterMatch1 = screen.getByRole('button', {
@@ -366,7 +366,7 @@ describe('league-night route integration', () => {
     expect(screen.getByText('Round 3 · Match 1')).toBeInTheDocument();
   });
 
-  it('colors the handicap field and formats the receiving team without a plus sign', async () => {
+  it('awards the handicap to the lower-average team without a plus sign', async () => {
     const user = userEvent.setup();
     renderApp();
 
@@ -376,8 +376,8 @@ describe('league-night route integration', () => {
     await selectTeamLineup(user, 'H', 2246);
     await selectTeamLineup(user, 'V', 2248);
 
-    const handicap = screen.getByText('Jump Dis: 3');
-    expect(handicap).toHaveClass('handicap-value-home');
+    const handicap = screen.getByText('Just 4 Kicks: 3');
+    expect(handicap).toHaveClass('handicap-value-away');
     expect(handicap).not.toHaveTextContent('+');
   });
 
@@ -394,7 +394,7 @@ describe('league-night route integration', () => {
     expect(screen.getByText('Equal. Both teams get 0')).toHaveClass('handicap-value-equal');
   });
 
-  it('lets players reorder lineup slots by dragging and updates the empty-player prompt', async () => {
+  it('lets players reorder lineup slots by dragging on the handle', async () => {
     const user = userEvent.setup();
     renderApp();
 
@@ -412,19 +412,38 @@ describe('league-night route integration', () => {
     await user.selectOptions(firstPlayer, String(firstTeam.players[0].id));
     await user.selectOptions(secondPlayer, String(firstTeam.players[1].id));
 
-    const dataTransfer = {
-      effectAllowed: '',
-      dropEffect: '',
-      getData: () => '1',
-      setDragImage: () => {},
-      setData: () => {},
-    };
     const h1Handle = screen.getByRole('button', { name: 'Drag to reorder H1' });
+    const h1Position = screen.getByRole('group', { name: 'H1 lineup position' });
     const h2Position = screen.getByRole('group', { name: 'H2 lineup position' });
-    fireEvent.dragStart(h1Handle, { dataTransfer });
-    fireEvent.dragOver(h2Position, { dataTransfer, clientY: 1 });
-    expect(h2Position).toHaveClass('is-drop-after');
-    fireEvent.drop(h2Position, { dataTransfer });
+    const getBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function mockedGetBoundingClientRect() {
+      const slot = Number(this.dataset.lineupSlot);
+      if (!Number.isInteger(slot) || slot < 1) return getBoundingClientRect.call(this);
+      const top = (slot - 1) * 100;
+      return {
+        x: 0,
+        y: top,
+        top,
+        bottom: top + 50,
+        left: 0,
+        right: 300,
+        width: 300,
+        height: 50,
+        toJSON: () => ({}),
+      } as DOMRect;
+    };
+    try {
+      fireEvent.mouseDown(h1Handle, { button: 0, clientX: 10, clientY: 25 });
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 10, clientY: 40 });
+      fireEvent.mouseMove(document, { buttons: 1, clientX: 10, clientY: 140 });
+      expect(h1Position).toHaveClass('is-dragging');
+      expect(h2Position.style.transform).not.toMatch(/translate3d\(0px, 0px,/);
+      expect(h2Position.style.transition).toContain('transform');
+      fireEvent.mouseUp(document, { button: 0, clientX: 10, clientY: 140 });
+      expect(h1Position).not.toHaveClass('is-dragging');
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = getBoundingClientRect;
+    }
 
     expect(screen.getByRole('combobox', { name: 'H1 player' })).toHaveValue(
       String(firstTeam.players[1].id),

@@ -213,26 +213,7 @@ button:disabled {
 .lineup-slot.is-dragging {
   background: #f3f7f4;
   outline: 1px dashed #8ca99a;
-}
-
-.lineup-slot.is-drop-before::before,
-.lineup-slot.is-drop-after::after {
-  background: #17684f;
-  border-radius: 2px;
-  content: "";
-  height: 3px;
-  left: 0;
-  position: absolute;
-  right: 0;
   z-index: 1;
-}
-
-.lineup-slot.is-drop-before::before {
-  top: -0.5rem;
-}
-
-.lineup-slot.is-drop-after::after {
-  bottom: -0.5rem;
 }
 
 .slot-controls {
@@ -260,6 +241,8 @@ button:disabled {
 .lineup-drag-handle {
   height: 1.8rem;
   cursor: grab;
+  touch-action: none;
+  user-select: none;
   width: 1.8rem;
 }
 
@@ -275,7 +258,7 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   .lineup-slot {
-    transition: none;
+    transition: none !important;
   }
 }
 

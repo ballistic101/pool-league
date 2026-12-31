@@ -12,12 +12,16 @@ team and player stats locally and does not connect to the league website.
 
 ```sh
 npm install
-npm run dev
+make serve
 ```
+
+This starts the Vite development server on localhost (port 5173 by default).
+You can also start it with `npm run dev`.
 
 The app guides you through selecting teams at `/`, choosing and ordering
 players at `/players`, entering scores at `/league_night`, and viewing or
-printing the scoresheet at `/scoresheet`.
+printing the scoresheet at `/scoresheet`. The team with the lower lineup run
+average receives the rounded difference as a per-round handicap.
 
 ## Checks
 

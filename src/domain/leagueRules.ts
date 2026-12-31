@@ -88,8 +88,8 @@ export function handicapForTotals(
   awayTotal: number,
 ): { home: number; away: number } {
   const difference = Math.floor(Math.abs(homeTotal - awayTotal) + 0.5);
-  if (homeTotal > awayTotal) return { home: difference, away: 0 };
-  if (awayTotal > homeTotal) return { home: 0, away: difference };
+  if (homeTotal < awayTotal) return { home: difference, away: 0 };
+  if (awayTotal < homeTotal) return { home: 0, away: difference };
   return { home: 0, away: 0 };
 }
 
