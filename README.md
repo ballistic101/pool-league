@@ -30,6 +30,14 @@ npm test
 `npm test` runs the application unit and integration tests plus the league-data
 extractor tests.
 
+## Deploying to GitHub Pages
+
+The `main` branch is built and deployed automatically to
+https://ballistic101.github.io/pool-league/ by GitHub Actions. In the repository
+settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+The deployment includes a `404.html` fallback so app routes continue to work
+when opened directly or refreshed.
+
 ## Refreshing the bundled league data
 
 Data updates are a manual maintainer workflow: save a new league stats HTML
