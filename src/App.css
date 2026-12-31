@@ -412,8 +412,13 @@ button:disabled {
 }
 
 .match-player label {
-  max-width: 12rem;
-  min-width: 8rem;
+  flex: 0 0 12rem;
+  width: 12rem;
+}
+
+.match-player select {
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .versus {
@@ -752,6 +757,11 @@ button:disabled {
   .match-contest {
     align-items: stretch;
     grid-template-columns: 1fr;
+  }
+
+  .match-player label {
+    flex-basis: 9rem;
+    width: 9rem;
   }
 
   .versus {
