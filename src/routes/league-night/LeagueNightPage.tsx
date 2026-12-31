@@ -4,7 +4,7 @@ import {
   calculateLeagueSummary,
   getFirstIncompleteMatchIndex,
   getMatchScores,
-  isGameWin,
+  isMatchComplete,
   SCHEDULE,
   updateMatchScore,
 } from '../../domain/leagueRules';
@@ -34,13 +34,6 @@ function playerForMatch(
 
 function scoreFromValue(value: string): GameScore | undefined {
   return SCORE_OPTIONS.find((option) => option.value === value)?.score;
-}
-
-function isMatchComplete(night: LeagueNight, match: ScheduledMatch): boolean {
-  const scores = getMatchScores(night, match);
-  return scores?.home !== undefined
-    && scores.away !== undefined
-    && isGameWin(scores.home) !== isGameWin(scores.away);
 }
 
 function findNextAvailableMatchIndex(

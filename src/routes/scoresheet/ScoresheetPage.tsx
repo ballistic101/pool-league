@@ -1,6 +1,11 @@
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import leagueData from '../../data/league-data.json';
-import { calculateLeagueSummary, getMatchScores, SCHEDULE } from '../../domain/leagueRules';
+import {
+  calculateLeagueSummary,
+  getMatchScores,
+  isMatchComplete,
+  SCHEDULE,
+} from '../../domain/leagueRules';
 import type { LeagueTeam } from '../../models/leagueData';
 import type { LeagueNight, TeamSide } from '../../models/leagueNight';
 import { useLeagueNight } from '../../state/leagueNightContext';
@@ -12,6 +17,30 @@ type SummaryRowKind =
   | 'total-handicap'
   | 'rounds-won'
   | 'running-total';
+
+type MatchIndicator = {
+  code: 'A' | 'B';
+  color: 'red' | 'blue';
+};
+
+type ActiveMatchKey = {
+  match: (typeof SCHEDULE)[number];
+  indicator: MatchIndicator;
+};
+
+function matchPlayerLabel(
+  night: LeagueNight,
+  side: TeamSide,
+  slot: number,
+): string {
+  const lineup = side === 'home' ? night.homeLineup : night.awayLineup;
+  const playerName = lineup[slot - 1]?.name || 'Player not selected';
+  return `${playerName} (${side === 'home' ? 'H' : 'V'}${slot})`;
+}
+
+function matchPlayersLabel(night: LeagueNight, match: (typeof SCHEDULE)[number]): string {
+  return `${matchPlayerLabel(night, 'home', match.homeSlot)} vs ${matchPlayerLabel(night, 'away', match.awaySlot)}`;
+}
 
 function isVisibleMatchIndexes(value: unknown): value is number[] {
   return Array.isArray(value)
@@ -28,11 +57,13 @@ function PlayerCells({
   side,
   player,
   summary,
+  currentlyPlayingMatchIndicators,
 }: {
   night: LeagueNight;
   side: TeamSide;
   player: LeagueNight['homeLineup'][number];
   summary: ReturnType<typeof calculateLeagueSummary>;
+  currentlyPlayingMatchIndicators: ReadonlyMap<string, MatchIndicator>;
 }) {
   const home = side === 'home';
   const playerScores = home ? summary.homePlayerScores : summary.awayPlayerScores;
@@ -60,10 +91,27 @@ function PlayerCells({
         const opponentSlot = home ? match.awaySlot : match.homeSlot;
         const score = getMatchScores(night, match)[side];
         const breaks = match.breaker === side;
+        const indicator = currentlyPlayingMatchIndicators.get(match.id);
 
         return (
-          <td className={`paper-score-cell${breaks ? ' paper-break-cell' : ''}`} key={round}>
+          <td
+            className={`paper-score-cell${breaks ? ' paper-break-cell' : ''}${indicator ? ` paper-currently-playing-${indicator.color}` : ''}`}
+            key={round}
+          >
             <div className="paper-score-layout">
+              {indicator && (
+                <span
+                  aria-hidden="true"
+                  className={`paper-match-badge paper-match-badge-${indicator.color}`}
+                >
+                  {indicator.code}
+                </span>
+              )}
+              {indicator && (
+                <span className="visually-hidden">
+                  Currently playing match {indicator.code}: {matchPlayersLabel(night, match)}
+                </span>
+              )}
               <span
                 className={`paper-score-value${score === undefined ? '' : ` paper-score-value-${side}`}`}
               >
@@ -208,7 +256,7 @@ function ScoresheetPage() {
     && Number.isInteger(navigationState.windowStart)
     ? navigationState.windowStart
     : undefined;
-  const requestedVisibleMatchIndexes = typeof navigationState === 'object'
+  const requestedVisibleMatchIndexes: number[] | undefined = typeof navigationState === 'object'
     && navigationState !== null
     && 'visibleMatchIndexes' in navigationState
     && isVisibleMatchIndexes(navigationState.visibleMatchIndexes)
@@ -226,6 +274,26 @@ function ScoresheetPage() {
   const rosterRowCount = Math.max(10, homeTeam.players.length, awayTeam.players.length);
   const returnPath = cameFromLeagueNight ? '/league_night' : '/players';
   const returnLabel = cameFromLeagueNight ? 'Back to league night' : 'Back to players';
+  const currentlyPlayingMatchIndicators = new Map<string, MatchIndicator>();
+  const activeMatchKeys: ActiveMatchKey[] = [];
+  if (cameFromLeagueNight && requestedVisibleMatchIndexes) {
+    requestedVisibleMatchIndexes.forEach((index, position) => {
+      const match = SCHEDULE[index];
+      if (
+        !isMatchComplete(night, match)
+        && !(
+          night.homeLineup[match.homeSlot - 1]?.missingPlayer
+          && night.awayLineup[match.awaySlot - 1]?.missingPlayer
+        )
+      ) {
+        const indicator: MatchIndicator = position === 0
+          ? { code: 'A', color: 'red' }
+          : { code: 'B', color: 'blue' };
+        currentlyPlayingMatchIndicators.set(match.id, indicator);
+        activeMatchKeys.push({ match, indicator });
+      }
+    });
+  }
   const returnState = cameFromLeagueNight && requestedWindowStart !== undefined
     ? {
       windowStart: requestedWindowStart,
@@ -247,6 +315,24 @@ function ScoresheetPage() {
           {returnLabel}
         </Link>
       </div>
+
+      {activeMatchKeys.length > 0 && (
+        <p className="scoresheet-current-match-key">
+          <strong>Currently playing:</strong>
+          {activeMatchKeys.map(({ match, indicator }) => (
+            <span className="scoresheet-current-match-key-item" key={match.id}>
+              <span className="visually-hidden">Match {indicator.code}: </span>
+              <span
+                aria-hidden="true"
+                className={`paper-match-badge paper-match-badge-${indicator.color}`}
+              >
+                {indicator.code}
+              </span>
+              <span>{matchPlayersLabel(night, match)}</span>
+            </span>
+          ))}
+        </p>
+      )}
 
       <div className="paper-table-scroll">
         <table className="physical-score-table" aria-label="League night scoresheet">
@@ -302,6 +388,7 @@ function ScoresheetPage() {
                     side="home"
                     player={homePlayer}
                     summary={summary}
+                    currentlyPlayingMatchIndicators={currentlyPlayingMatchIndicators}
                   />
                   {awayPlayer && (
                     <PlayerCells
@@ -309,6 +396,7 @@ function ScoresheetPage() {
                       side="away"
                       player={awayPlayer}
                       summary={summary}
+                      currentlyPlayingMatchIndicators={currentlyPlayingMatchIndicators}
                     />
                   )}
                 </tr>

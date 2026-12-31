@@ -605,6 +605,50 @@ button:disabled {
   display: grid;
   grid-template-rows: minmax(1.2rem, 1fr) 1rem 1rem;
   min-height: 3.5rem;
+  position: relative;
+}
+
+.paper-match-badge {
+  align-items: center;
+  border-radius: 0.2rem;
+  box-sizing: border-box;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 1.1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  height: 1.1rem;
+  justify-content: center;
+  line-height: 1;
+  width: 1.1rem;
+}
+
+.paper-match-badge-red {
+  background: #c62828;
+}
+
+.paper-match-badge-blue {
+  background: #005a9c;
+}
+
+.paper-score-layout > .paper-match-badge {
+  position: absolute;
+  right: 0.1rem;
+  top: 0.1rem;
+}
+
+.scoresheet-current-match-key {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+}
+
+.scoresheet-current-match-key-item {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
 }
 
 .paper-score-value {
@@ -747,6 +791,15 @@ button:disabled {
 @media (max-width: 760px) {
   .page {
     padding: 1.5rem 1rem 0.5rem;
+  }
+
+  .paper-score-layout > .paper-match-badge {
+    flex-basis: 0.9rem;
+    font-size: 0.6rem;
+    height: 0.9rem;
+    right: 0.05rem;
+    top: 0.05rem;
+    width: 0.9rem;
   }
 
   .team-selectors,

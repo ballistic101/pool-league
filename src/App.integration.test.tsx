@@ -223,6 +223,105 @@ describe('league-night route integration', () => {
     expect(screen.getByText('Round 2 · Match 2')).toBeInTheDocument();
   });
 
+  it('marks both players in visible incomplete matches and omits completed matches', () => {
+    const night = makeSavedNight();
+    saveLeagueNight({
+      ...night,
+      scores: {
+        [SCHEDULE[2].id]: { home: 10, away: 3 },
+        [SCHEDULE[5].id]: { home: 7 },
+      },
+    });
+    renderApp({
+      pathname: '/scoresheet',
+      state: {
+        from: '/league_night',
+        windowStart: 2,
+        visibleMatchIndexes: [2, 5],
+      },
+    });
+
+    const scoreTable = screen.getByRole('table', { name: 'League night scoresheet' });
+    const completedMatchRow = within(scoreTable).getByRole('row', {
+      name: new RegExp(`H3 ${night.homeLineup[2].name}`),
+    });
+    const homeInProgressRow = within(scoreTable).getByRole('row', {
+      name: new RegExp(`H1 ${night.homeLineup[0].name}`),
+    });
+    const awayInProgressRow = within(scoreTable).getByRole('row', {
+      name: new RegExp(`V2 ${night.awayLineup[1].name}`),
+    });
+
+    expect(completedMatchRow.querySelectorAll('[class*="paper-currently-playing-"]'))
+      .toHaveLength(0);
+    expect(homeInProgressRow.querySelectorAll('.paper-currently-playing-blue'))
+      .toHaveLength(1);
+    expect(awayInProgressRow.querySelectorAll('.paper-currently-playing-blue'))
+      .toHaveLength(1);
+    expect(scoreTable.querySelectorAll('.paper-currently-playing-blue')).toHaveLength(2);
+    expect(within(homeInProgressRow).getByText(/Currently playing match B:/))
+      .toHaveTextContent(
+        `${night.homeLineup[0].name} (H1) vs ${night.awayLineup[1].name} (V2)`,
+      );
+    const activeMatchKey = screen.getByText('Currently playing:').parentElement;
+    const activeMatchItem = activeMatchKey?.querySelector('.scoresheet-current-match-key-item');
+    expect(activeMatchKey?.querySelectorAll('.scoresheet-current-match-key-item'))
+      .toHaveLength(1);
+    expect(activeMatchItem?.querySelector('.visually-hidden')).toHaveTextContent('Match B:');
+    expect(activeMatchItem?.querySelector('.paper-match-badge')).toHaveTextContent('B');
+    expect(activeMatchItem).toHaveTextContent(
+      `${night.homeLineup[0].name} (H1) vs ${night.awayLineup[1].name} (V2)`,
+    );
+  });
+
+  it('shows distinct accessible badges for two active matches', () => {
+    const night = makeSavedNight();
+    saveLeagueNight(night);
+    renderApp({
+      pathname: '/scoresheet',
+      state: {
+        from: '/league_night',
+        windowStart: 1,
+        visibleMatchIndexes: [1, 5],
+      },
+    });
+
+    const scoreTable = screen.getByRole('table', { name: 'League night scoresheet' });
+    const homeH2Row = within(scoreTable).getByRole('row', {
+      name: new RegExp(`H2 ${night.homeLineup[1].name}`),
+    });
+    const homeH1Row = within(scoreTable).getByRole('row', {
+      name: new RegExp(`H1 ${night.homeLineup[0].name}`),
+    });
+
+    expect(homeH2Row.querySelectorAll('.paper-currently-playing-red')).toHaveLength(2);
+    expect(homeH2Row.querySelectorAll('.paper-currently-playing-blue')).toHaveLength(1);
+    expect(homeH1Row.querySelectorAll('.paper-currently-playing-blue')).toHaveLength(1);
+    expect(scoreTable.querySelectorAll('.paper-currently-playing-red')).toHaveLength(2);
+    expect(scoreTable.querySelectorAll('.paper-currently-playing-blue')).toHaveLength(2);
+    expect(Array.from(
+      homeH2Row.querySelectorAll('.paper-currently-playing-red .paper-match-badge'),
+      (badge) => badge.textContent,
+    )).toEqual(['A', 'A']);
+    expect(within(homeH2Row).getByText(/Currently playing match B:/))
+      .toHaveTextContent(
+        `${night.homeLineup[0].name} (H1) vs ${night.awayLineup[1].name} (V2)`,
+      );
+    const activeMatchKey = screen.getByText('Currently playing:').parentElement;
+    const keyItems = activeMatchKey?.querySelectorAll('.scoresheet-current-match-key-item');
+    expect(keyItems).toHaveLength(2);
+    expect(keyItems?.[0].querySelector('.visually-hidden')).toHaveTextContent('Match A:');
+    expect(keyItems?.[0].querySelector('.paper-match-badge')).toHaveTextContent('A');
+    expect(keyItems?.[0]).toHaveTextContent(
+      `${night.homeLineup[1].name} (H2) vs ${night.awayLineup[1].name} (V2)`,
+    );
+    expect(keyItems?.[1].querySelector('.visually-hidden')).toHaveTextContent('Match B:');
+    expect(keyItems?.[1].querySelector('.paper-match-badge')).toHaveTextContent('B');
+    expect(keyItems?.[1]).toHaveTextContent(
+      `${night.homeLineup[0].name} (H1) vs ${night.awayLineup[1].name} (V2)`,
+    );
+  });
+
   it('uses the highest selected player average across both teams for a substitute', async () => {
     const user = userEvent.setup();
     const homeTeam = leagueData.teams.find((team) => team.id === 2247);

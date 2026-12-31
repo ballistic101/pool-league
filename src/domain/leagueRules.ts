@@ -75,6 +75,13 @@ export function getMatchScores(
   return night.scores[match.id] ?? {};
 }
 
+export function isMatchComplete(night: LeagueNight, match: ScheduledMatch): boolean {
+  const scores = getMatchScores(night, match);
+  return scores.home !== undefined
+    && scores.away !== undefined
+    && isGameWin(scores.home) !== isGameWin(scores.away);
+}
+
 export function getSubstituteAverage(...lineups: LineupPlayer[][]): number {
   const activePlayerAverages = lineups
     .flat()
