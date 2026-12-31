@@ -261,7 +261,7 @@ function LineupEditor({ side, team, lineup, substituteAverage, onChange }: Lineu
       </DndContext>
       <p className="helper-text">
         A substitute uses the highest average among selected players on either team
-        ({substituteAverage.toFixed(1)}).
+        (currently {substituteAverage.toFixed(1)}).
       </p>
       <p className="helper-text">
         A Missing Player automatically loses each game 10–0.
