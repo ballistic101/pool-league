@@ -4,6 +4,7 @@ import {
   calculateLeagueSummary,
   getFirstIncompleteMatchIndex,
   getMatchScores,
+  isLineupComplete,
   isMatchComplete,
   SCHEDULE,
   updateMatchScore,
@@ -255,8 +256,10 @@ function LeagueNightPage() {
   const homeTeam = leagueData.teams.find((team) => team.id === activeNight.homeTeamId);
   const awayTeam = leagueData.teams.find((team) => team.id === activeNight.awayTeamId);
   if (!homeTeam || !awayTeam) return <Navigate to="/" replace />;
-  const lineupsComplete = [...activeNight.homeLineup, ...activeNight.awayLineup]
-    .every((player) => player.name.trim().length > 0);
+  const lineupsComplete = isLineupComplete([
+    ...activeNight.homeLineup,
+    ...activeNight.awayLineup,
+  ]);
   if (!lineupsComplete) return <Navigate to="/players" replace />;
   const summary = calculateLeagueSummary(activeNight);
   const visibleMatches = visibleMatchIndexes.map((index) => SCHEDULE[index]);

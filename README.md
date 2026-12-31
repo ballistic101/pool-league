@@ -17,6 +17,7 @@ make serve
 
 This starts the Vite development server on localhost (port 5173 by default).
 You can also start it with `npm run dev`.
+Run the test suite with `make test`.
 
 The app guides you through selecting teams at `/`, choosing and ordering
 players at `/players`, entering scores at `/league_night`, and viewing or
@@ -28,10 +29,10 @@ average receives the rounded difference as a per-round handicap.
 ```sh
 npm run build
 npm run lint
-npm test
+make test
 ```
 
-`npm test` runs the application unit and integration tests plus the league-data
+`make test` runs the application unit and integration tests plus the league-data
 extractor tests.
 
 ## Deploying to GitHub Pages

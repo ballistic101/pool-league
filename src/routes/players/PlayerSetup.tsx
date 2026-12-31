@@ -3,6 +3,7 @@ import leagueData from '../../data/league-data.json';
 import {
   calculateLeagueSummary,
   getSubstituteAverage,
+  isLineupComplete,
   updateLineup,
 } from '../../domain/leagueRules';
 import { useLeagueNight } from '../../state/leagueNightContext';
@@ -29,8 +30,7 @@ function PlayerSetup() {
     : summary.awayHandicapPerRound > 0
       ? 'handicap-value-away'
       : 'handicap-value-equal';
-  const completeLineups = [...night.homeLineup, ...night.awayLineup]
-    .every((player) => player.name.trim().length > 0);
+  const completeLineups = isLineupComplete([...night.homeLineup, ...night.awayLineup]);
 
   return (
     <main className="page">

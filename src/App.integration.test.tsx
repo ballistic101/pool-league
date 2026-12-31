@@ -392,6 +392,21 @@ describe('league-night route integration', () => {
       .toHaveClass('paper-score-value-away');
   });
 
+  it('prevents starting a match when an unselected slot has a stale player name', () => {
+    const night = makeSavedNight();
+    const homeLineup = night.homeLineup.map((player, index) => index === 0
+      ? { ...player, playerId: null }
+      : player);
+    saveLeagueNight({ ...night, homeLineup });
+    renderApp('/league_night');
+
+    expect(screen.getByRole('heading', { name: "Choose tonight's players" }))
+      .toBeInTheDocument();
+    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'H1 player' }))
+      .toHaveValue('');
+    expect(screen.getByRole('button', { name: 'Start match' })).toBeDisabled();
+  });
+
   it('offers Missing Player as a lineup choice', async () => {
     const user = userEvent.setup();
     renderApp();

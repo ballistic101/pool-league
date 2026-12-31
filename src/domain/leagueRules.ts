@@ -111,6 +111,13 @@ export function createEmptyLineup(): LineupPlayer[] {
   }));
 }
 
+export function isLineupComplete(lineup: LineupPlayer[]): boolean {
+  return lineup.every((player) =>
+    player.name.trim().length > 0
+    && (player.substitute || player.missingPlayer || player.playerId !== null),
+  );
+}
+
 export function createLeagueNight(
   homeTeamId: number,
   awayTeamId: number,

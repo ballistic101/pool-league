@@ -115,8 +115,6 @@ function SortableLineupSlot({
           onChange={(event) => onPlayerChange(event, entry)}
         >
           <option value="">No player selected</option>
-          <option value="substitute">Substitute</option>
-          <option value={MISSING_PLAYER_VALUE}>Missing Player</option>
           {team.players
             .filter((player) => !usedByOtherSlot.has(player.id))
             .map((player) => (
@@ -124,6 +122,8 @@ function SortableLineupSlot({
                 {player.name}
               </option>
             ))}
+          <option value="substitute">Substitute</option>
+          <option value={MISSING_PLAYER_VALUE}>Missing Player</option>
         </select>
       </label>
       {entry.substitute ? (
